@@ -10,295 +10,9 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="estilo.css">
-    <style>
-        /* ESTILOS PERSONALIZADOS PARA CONTATO */
-        .hero-interna {
-            background: linear-gradient(rgba(46, 139, 87, 0.7), rgba(30, 90, 58, 0.7)), 
-                        url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            text-align: center;
-            padding: 140px 0 80px;
-            margin-top: 76px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .hero-interna::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><polygon points="50,0 100,50 50,100 0,50" fill="white"/></svg>');
-            background-size: 200px;
-            animation: float 20s infinite linear;
-        }
-        
-        @keyframes float {
-            0% { transform: translateY(0) rotate(0deg); }
-            100% { transform: translateY(-200px) rotate(360deg); }
-        }
-        
-        .form-container {
-            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-            padding: 50px;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(46, 139, 87, 0.1);
-            border: 1px solid rgba(46, 139, 87, 0.1);
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .form-container::before {
-            content: "";
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 5px;
-            background: linear-gradient(90deg, #2E8B57, #FF6B35);
-        }
-        
-        .form-control {
-            border: 2px solid #e9ecef;
-            border-radius: 12px;
-            padding: 15px 20px;
-            font-size: 1rem;
-            transition: all 0.3s ease;
-            background: #ffffff;
-        }
-        
-        .form-control:focus {
-            border-color: #2E8B57;
-            box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
-            background: #ffffff;
-            transform: translateY(-2px);
-        }
-        
-        .btn-primary {
-            background: linear-gradient(135deg, #2E8B57 0%, #1E5A3A 100%);
-            border: none;
-            border-radius: 12px;
-            padding: 15px 30px;
-            font-weight: 600;
-            font-size: 1.1rem;
-            transition: all 0.3s ease;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 30px rgba(46, 139, 87, 0.4);
-            background: linear-gradient(135deg, #1E5A3A 0%, #2E8B57 100%);
-        }
-        
-        .svg-container {
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            padding: 60px 0;
-            border-radius: 20px;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .video-container {
-            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
-            padding: 60px 0;
-            border-radius: 20px;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-        
-        .carousel-section {
-            background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
-            padding: 80px 0;
-            position: relative;
-        }
-        
-        .carousel-item {
-            border-radius: 20px;
-            overflow: hidden;
-            box-shadow: 0 15px 50px rgba(0,0,0,0.1);
-        }
-        
-        .carousel-caption {
-            background: linear-gradient(transparent, rgba(0,0,0,0.8));
-            border-radius: 0 0 20px 20px;
-            padding: 30px;
-        }
-        
-        .mapa-container {
-            background: linear-gradient(135deg, #2E8B57 0%, #1E5A3A 100%);
-            padding: 60px 0;
-            border-radius: 20px;
-            color: white;
-        }
-        
-        .feature-card {
-            background: white;
-            padding: 30px;
-            border-radius: 15px;
-            text-align: center;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-            border: 1px solid rgba(46, 139, 87, 0.1);
-        }
-        
-        .feature-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 20px 40px rgba(46, 139, 87, 0.2);
-        }
-        
-        .feature-icon {
-            width: 80px;
-            height: 80px;
-            background: linear-gradient(135deg, #2E8B57, #FF6B35);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 20px;
-            font-size: 2rem;
-            color: white;
-        }
-        
-        .floating-shapes {
-            position: absolute;
-            width: 100%;
-            height: 100%;
-            top: 0;
-            left: 0;
-            pointer-events: none;
-        }
-        
-        .shape {
-            position: absolute;
-            opacity: 0.2;
-            animation: float 6s ease-in-out infinite;
-            font-size: 2rem;
-        }
-        
-        .shape:nth-child(1) {
-            top: 20%;
-            left: 10%;
-            animation-delay: 0s;
-        }
-        
-        .shape:nth-child(2) {
-            top: 60%;
-            right: 15%;
-            animation-delay: 2s;
-        }
-        
-        .shape:nth-child(3) {
-            bottom: 30%;
-            left: 20%;
-            animation-delay: 4s;
-        }
-
-        /* BOTÃO MODO ESCURO */
-        .dark-mode-toggle {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 1000;
-            background: #2E8B57;
-            color: white;
-            border: none;
-            border-radius: 50%;
-            width: 60px;
-            height: 60px;
-            font-size: 1.5rem;
-            cursor: pointer;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
-            transition: all 0.3s ease;
-        }
-
-        .dark-mode-toggle:hover {
-            transform: scale(1.1);
-            background: #1E5A3A;
-        }
-
-        /* MODO ESCURO */
-        body.dark-mode {
-            background-color: #1a1a1a;
-            color: #ffffff;
-            transition: all 0.3s ease;
-        }
-
-        body.dark-mode .form-section {
-            background-color: #2d2d2d;
-        }
-
-        body.dark-mode .form-container {
-            background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
-            color: #ffffff;
-            border-color: #2E8B57;
-        }
-
-        body.dark-mode .form-control {
-            background: #3d3d3d;
-            border-color: #555;
-            color: #ffffff;
-        }
-
-        body.dark-mode .form-control:focus {
-            background: #4d4d4d;
-            border-color: #2E8B57;
-            color: #ffffff;
-        }
-
-        body.dark-mode .svg-container {
-            background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
-            color: #ffffff;
-        }
-
-        body.dark-mode .carousel-section {
-            background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
-        }
-
-        body.dark-mode .text-muted {
-            color: #cccccc !important;
-        }
-
-        body.dark-mode .feature-card {
-            background: #2d2d2d;
-            color: #ffffff;
-            border-color: #2E8B57;
-        }
-
-        body.dark-mode .feature-card .text-muted {
-            color: #aaaaaa !important;
-        }
-        
-        .success-message {
-            background: linear-gradient(135deg, #d4edda, #c3e6cb);
-            border: 1px solid #c3e6cb;
-            color: #155724;
-            padding: 20px;
-            border-radius: 12px;
-            font-weight: 600;
-            display: none;
-        }
-        
-        .error-message {
-            background: linear-gradient(135deg, #f8d7da, #f5c6cb);
-            border: 1px solid #f5c6cb;
-            color: #721c24;
-            padding: 10px 15px;
-            border-radius: 8px;
-            font-size: 0.9rem;
-            margin-top: 5px;
-            display: none;
-        }
-    </style>
 </head>
-<body>
-    <!-- BOTÃO MODO ESCURO -->
+<body class="contato-page">
+    <!-- Dark mode toggle button (script.js handles the logic) -->
     <button class="dark-mode-toggle" id="darkModeToggle" title="Modo Escuro">
         <i class="fas fa-moon"></i>
     </button>
@@ -316,7 +30,7 @@
                 <ul class="navbar-nav ms-auto">
                     <li class="nav-item">
                         <a class="nav-link" href="index.html">
-                            <i class="fas fa-home me-1"></i>Início
+                            <i class="fas fa-home me-1"></i>Inicio
                         </a>
                     </li>
                     <li class="nav-item">
@@ -346,18 +60,18 @@
         </div>
         <div class="container position-relative">
             <h1 class="display-4 fw-bold mb-4">Fale Conosco</h1>
-            <p class="lead mb-0">Estamos aqui para ajudar você a descobrir as maravilhas do Brasil</p>
+            <p class="lead mb-0">Estamos aqui para ajudar voce a descobrir as maravilhas do Brasil</p>
         </div>
     </section>
 
-    <!-- FORMULÁRIO -->
+    <!-- FORMULARIO -->
     <section class="form-section py-5">
         <div class="container">
             <div class="row justify-content-center">
                 <div class="col-lg-8">
                     <div class="text-center mb-5">
                         <h2 class="fw-bold text-success mb-3">Entre em Contato</h2>
-                        <p class="text-muted">Preencha o formulário abaixo e em breve retornaremos</p>
+                        <p class="text-muted">Preencha o formulario abaixo e em breve retornaremos</p>
                     </div>
                     
                     <form id="form-contato" method="POST" action="#" class="form-container">
@@ -384,7 +98,7 @@
                                 </label>
                                 <input type="text" class="form-control" id="cpf" name="cpf" placeholder="000.000.000-00" required>
                                 <div class="error-message" id="cpf-error">
-                                    <i class="fas fa-exclamation-triangle me-2"></i>CPF inválido
+                                    <i class="fas fa-exclamation-triangle me-2"></i>CPF invalido
                                 </div>
                             </div>
                             
@@ -394,7 +108,7 @@
                                 </label>
                                 <input type="tel" class="form-control" id="telefone" name="telefone" placeholder="(00) 00000-0000" required>
                                 <div class="error-message" id="telefone-error">
-                                    <i class="fas fa-exclamation-triangle me-2"></i>Telefone inválido
+                                    <i class="fas fa-exclamation-triangle me-2"></i>Telefone invalido
                                 </div>
                             </div>
                         </div>
@@ -407,8 +121,8 @@
                                 <option value="">Selecione um destino</option>
                                 <option value="rio">Rio de Janeiro</option>
                                 <option value="salvador">Salvador</option>
-                                <option value="foz">Foz do Iguaçu</option>
-                                <option value="florianopolis">Florianópolis</option>
+                                <option value="foz">Foz do Iguacu</option>
+                                <option value="florianopolis">Florianopolis</option>
                                 <option value="manaus">Manaus</option>
                             </select>
                         </div>
@@ -424,7 +138,7 @@
                             <i class="fas fa-paper-plane me-2"></i>Enviar Mensagem
                         </button>
                         <div class="success-message mt-4" id="form-success">
-                            <i class="fas fa-check-circle me-2"></i>Formulário enviado com sucesso! Em breve entraremos em contato.
+                            <i class="fas fa-check-circle me-2"></i>Formulario enviado com sucesso! Em breve entraremos em contato.
                         </div>
                     </form>
                 </div>
@@ -432,7 +146,7 @@
         </div>
     </section>
 
-    <!-- SVG GRÁFICO -->
+    <!-- SVG GRAFICO -->
     <section class="svg-container my-5">
         <div class="container text-center">
             <h3 class="fw-bold mb-4">Destinos Mais Procurados</h3>
@@ -444,7 +158,7 @@
                     </linearGradient>
                 </defs>
                 
-                <!-- Barras do gráfico -->
+                <!-- Barras do grafico -->
                 <rect x="100" y="50" width="300" height="30" fill="url(#grad1)" rx="5"/>
                 <text x="410" y="70" font-family="Arial" font-size="14" font-weight="bold">Rio de Janeiro - 45%</text>
                 
@@ -452,16 +166,16 @@
                 <text x="410" y="120" font-family="Arial" font-size="14" font-weight="bold">Salvador - 35%</text>
                 
                 <rect x="100" y="150" width="200" height="30" fill="url(#grad1)" rx="5"/>
-                <text x="410" y="170" font-family="Arial" font-size="14" font-weight="bold">Foz do Iguaçu - 25%</text>
+                <text x="410" y="170" font-family="Arial" font-size="14" font-weight="bold">Foz do Iguacu - 25%</text>
                 
                 <rect x="100" y="200" width="150" height="30" fill="url(#grad1)" rx="5"/>
-                <text x="410" y="220" font-family="Arial" font-size="14" font-weight="bold">Florianópolis - 18%</text>
+                <text x="410" y="220" font-family="Arial" font-size="14" font-weight="bold">Florianopolis - 18%</text>
                 
                 <!-- Eixos -->
                 <line x1="80" y1="50" x2="80" y2="230" stroke="#333" stroke-width="2"/>
                 <line x1="80" y1="230" x2="500" y2="230" stroke="#333" stroke-width="2"/>
                 
-                <!-- Título -->
+                <!-- Titulo -->
                 <text x="300" y="30" text-anchor="middle" font-family="Arial" font-size="18" font-weight="bold" fill="#333">
                     Ranking de Destinos Brasileiros
                 </text>
@@ -469,11 +183,11 @@
         </div>
     </section>
 
-   <!-- VÍDEO FUNCIONAL - CORRIGIDO -->
+   <!-- VIDEO FUNCIONAL -->
 <section class="video-container my-5">
     <div class="container text-center">
-        <h3 class="fw-bold mb-4">Conheça as Belezas do Brasil</h3>
-        <p class="lead mb-5">Fernando de Noronha - Paraíso Natural</p>
+        <h3 class="fw-bold mb-4">Conheca as Belezas do Brasil</h3>
+        <p class="lead mb-5">Fernando de Noronha - Paraiso Natural</p>
         
         <div class="ratio ratio-16x9 mx-auto" style="max-width: 800px;">
             <iframe 
@@ -497,7 +211,7 @@
         <div class="container">
             <div class="text-center mb-5">
                 <h3 class="fw-bold text-success">Destinos em Destaque</h3>
-                <p class="text-muted">Conheça os lugares mais incríveis para visitar</p>
+                <p class="text-muted">Conheca os lugares mais incriveis para visitar</p>
             </div>
             
             <div id="carouselBrasil" class="carousel slide" data-bs-ride="carousel">
@@ -513,13 +227,13 @@
                         <img src="imagens/Salvador-melhor-cidade-global-da-musica-Vista-de-Salvador-com-elementos-culturais-que-destacam-sua-rica-heranca-musical.webp" class="d-block w-100" alt="Salvador" style="height: 500px; object-fit: cover;">
                         <div class="carousel-caption d-none d-md-block">
                             <h5>Salvador</h5>
-                            <p>Capital da cultura e história do Brasil</p>
+                            <p>Capital da cultura e historia do Brasil</p>
                         </div>
                     </div>
                     <div class="carousel-item">
-                        <img src="imagens/foz-de-iguazu.avif" class="d-block w-100" alt="Foz do Iguaçu" style="height: 500px; object-fit: cover;">
+                        <img src="imagens/foz-de-iguazu.avif" class="d-block w-100" alt="Foz do Iguacu" style="height: 500px; object-fit: cover;">
                         <div class="carousel-caption d-none d-md-block">
-                            <h5>Foz do Iguaçu</h5>
+                            <h5>Foz do Iguacu</h5>
                             <p>Cataratas impressionantes - Maravilha Mundial</p>
                         </div>
                     </div>
@@ -534,11 +248,11 @@
         </div>
     </section>
 
-    <!-- MAPA DO GOOGLE - FUNCIONANDO -->
+    <!-- MAPA DO GOOGLE -->
     <section class="mapa-container my-5">
         <div class="container text-center">
             <h3 class="fw-bold mb-4">Explore o Brasil</h3>
-            <p class="lead mb-5">Conheça todos os destinos turísticos do nosso país</p>
+            <p class="lead mb-5">Conheca todos os destinos turisticos do nosso pais</p>
             
             <div class="ratio ratio-16x9" style="max-width: 1000px; margin: 0 auto;">
                 <iframe 
@@ -563,8 +277,8 @@
                         <div class="feature-icon">
                             <i class="fas fa-info-circle"></i>
                         </div>
-                        <h5>Informações</h5>
-                        <p class="text-muted">Dados completos sobre cada região</p>
+                        <h5>Informacoes</h5>
+                        <p class="text-muted">Dados completos sobre cada regiao</p>
                     </div>
                 </div>
                 <div class="col-md-4 mb-4">
@@ -572,7 +286,7 @@
                         <div class="feature-icon">
                             <i class="fas fa-route"></i>
                         </div>
-                        <h5>Rotas Turísticas</h5>
+                        <h5>Rotas Turisticas</h5>
                         <p class="text-muted">Melhores caminhos para explorar</p>
                     </div>
                 </div>
@@ -587,7 +301,7 @@
                     <h5 class="fw-bold">
                         <i class="fas fa-umbrella-beach me-2"></i>Turismo Brasil
                     </h5>
-                    <p class="text-light">Descubra as belezas do nosso país.</p>
+                    <p class="text-light">Descubra as belezas do nosso pais.</p>
                     <div class="social-links">
                         <a href="#" class="text-light me-3"><i class="fab fa-facebook fa-lg"></i></a>
                         <a href="#" class="text-light me-3"><i class="fab fa-instagram fa-lg"></i></a>
@@ -596,9 +310,9 @@
                     </div>
                 </div>
                 <div class="col-md-4 mb-4">
-                    <h5 class="fw-bold">Links Rápidos</h5>
+                    <h5 class="fw-bold">Links Rapidos</h5>
                     <ul class="list-unstyled">
-                        <li><a href="index.html" class="text-light text-decoration-none">Início</a></li>
+                        <li><a href="index.html" class="text-light text-decoration-none">Inicio</a></li>
                         <li><a href="destinos.html" class="text-light text-decoration-none">Destinos</a></li>
                         <li><a href="sobre.html" class="text-light text-decoration-none">Sobre o Brasil</a></li>
                         <li><a href="contato.html" class="text-light text-decoration-none">Contato</a></li>
@@ -609,62 +323,20 @@
                     <ul class="list-unstyled text-light">
                         <li><i class="fas fa-envelope me-2"></i>contato@turismobrasil.com</li>
                         <li><i class="fas fa-phone me-2"></i>(68)992838977 </li>
-                        <li><i class="fas fa-map-marker-alt me-2"></i>Rio Branco, Acre🦖 </li>
+                        <li><i class="fas fa-map-marker-alt me-2"></i>Rio Branco, Acre</li>
                     </ul>
                 </div>
             </div>
             <hr class="my-4">
             <div class="text-center">
-                <p class="mb-0">&copy; 2025 Turismo Brasil. Todos os direitos reservados. | Desenvolvido com ❤️ para fins educacionais</p>
+                <p class="mb-0">&copy; 2025 Turismo Brasil. Todos os direitos reservados.</p>
             </div>
         </div>
     </footer>
 
     <!-- BOOTSTRAP JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // MODO ESCURO
-        const darkModeToggle = document.getElementById('darkModeToggle');
-        const body = document.body;
-
-        // Verificar se já está no modo escuro
-        if (localStorage.getItem('dark-mode') === 'enabled') {
-            body.classList.add('dark-mode');
-            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-        }
-
-        darkModeToggle.addEventListener('click', function() {
-            body.classList.toggle('dark-mode');
-            
-            if (body.classList.contains('dark-mode')) {
-                localStorage.setItem('dark-mode', 'enabled');
-                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-                darkModeToggle.title = 'Modo Claro';
-            } else {
-                localStorage.setItem('dark-mode', 'disabled');
-                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-                darkModeToggle.title = 'Modo Escuro';
-            }
-        });
-
-        // Validação simples do formulário
-        document.getElementById('form-contato').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Validação básica
-            const nome = document.getElementById('nome').value;
-            const email = document.getElementById('email').value;
-            
-            if(nome && email) {
-                document.getElementById('form-success').style.display = 'block';
-                this.reset();
-                
-                // Esconde a mensagem após 5 segundos
-                setTimeout(() => {
-                    document.getElementById('form-success').style.display = 'none';
-                }, 5000);
-            }
-        });
-    </script>
+    <script src="validacao.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
