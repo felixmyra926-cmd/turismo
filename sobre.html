@@ -9,20 +9,7 @@
     <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-    <header>
-        <div class="container">
-            <nav class="nav">
-                <div class="logo">Turismo Brasil</div>
-                <ul class="nav-links">
-                    <li><a href="index.html">Início</a></li>
-                    <li><a href="destinos.html">Destinos</a></li>
-                    <li><a href="sobre.html" style="background: rgba(255,255,255,0.2); padding: 5px 15px; border-radius: 5px;">Sobre</a></li>
-                    <li><a href="contato.html">Contato</a></li>
-                </ul>
-                <button class="mobile-menu">☰</button>
-            </nav>
-        </div>
-    </header>
+    <div id="shared-header"></div>
 
     <section class="hero-interna">
         <div class="container">
@@ -67,27 +54,9 @@
         </div>
     </section>
 
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-col">
-                    <h3>Turismo Brasil</h3>
-                    <p>Descubra as belezas do nosso país.</p>
-                </div>
-                <div class="footer-col">
-                    <h3>Links</h3>
-                    <ul class="footer-links">
-                        <li><a href="https://www.embratur.gov.br" target="_blank">Embratur</a></li>
-                        <li><a href="contato.html" class="link-especial">Contato</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="copyright">
-                <p>&copy; 2025 Turismo Brasil. Todos os direitos reservados.</p>
-            </div>
-        </div>
-    </footer>
+    <div id="shared-footer"></div>
 
+    <script src="components.js"></script>
     <script src="script.js"></script>
 </body>
 </html>

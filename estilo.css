@@ -477,6 +477,321 @@ footer {
     border-radius: 5px;
 }
 
+/* === CONTATO PAGE - HERO OVERRIDE === */
+.contato-page .hero-interna {
+    background: linear-gradient(rgba(46, 139, 87, 0.7), rgba(30, 90, 58, 0.7)),
+                url('https://images.unsplash.com/photo-1483729558449-99ef09a8c325?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2070&q=80');
+    background-size: cover;
+    background-position: center;
+    padding: 140px 0 80px;
+    margin-top: 76px;
+    position: relative;
+    overflow: hidden;
+}
+
+.contato-page .hero-interna::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" opacity="0.1"><polygon points="50,0 100,50 50,100 0,50" fill="white"/></svg>');
+    background-size: 200px;
+    animation: contato-float 20s infinite linear;
+}
+
+@keyframes contato-float {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(-200px) rotate(360deg); }
+}
+
+/* === CONTATO PAGE - FORM === */
+.contato-page .form-container {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(46, 139, 87, 0.1);
+    border: 1px solid rgba(46, 139, 87, 0.1);
+    position: relative;
+    overflow: hidden;
+}
+
+.contato-page .form-container::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: linear-gradient(90deg, #2E8B57, #FF6B35);
+}
+
+.contato-page .form-control {
+    border: 2px solid #e9ecef;
+    border-radius: 12px;
+    padding: 15px 20px;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    background: #ffffff;
+}
+
+.contato-page .form-control:focus {
+    border-color: #2E8B57;
+    box-shadow: 0 0 0 0.2rem rgba(46, 139, 87, 0.25);
+    background: #ffffff;
+    transform: translateY(-2px);
+}
+
+.contato-page .btn-primary {
+    background: linear-gradient(135deg, #2E8B57 0%, #1E5A3A 100%);
+    border: none;
+    border-radius: 12px;
+    padding: 15px 30px;
+    font-weight: 600;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.contato-page .btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(46, 139, 87, 0.4);
+    background: linear-gradient(135deg, #1E5A3A 0%, #2E8B57 100%);
+}
+
+/* === CONTATO PAGE - SVG / VIDEO / CAROUSEL / MAP === */
+.svg-container {
+    background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+    padding: 60px 0;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+
+.video-container {
+    background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+    padding: 60px 0;
+    border-radius: 20px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.contato-page .carousel-section {
+    background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+    padding: 80px 0;
+    position: relative;
+}
+
+.contato-page .carousel-item {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+}
+
+.contato-page .carousel-caption {
+    background: linear-gradient(transparent, rgba(0,0,0,0.8));
+    border-radius: 0 0 20px 20px;
+    padding: 30px;
+}
+
+.mapa-container {
+    background: linear-gradient(135deg, #2E8B57 0%, #1E5A3A 100%);
+    padding: 60px 0;
+    border-radius: 20px;
+    color: white;
+}
+
+.feature-card {
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    transition: all 0.3s ease;
+    border: 1px solid rgba(46, 139, 87, 0.1);
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(46, 139, 87, 0.2);
+}
+
+.feature-icon {
+    width: 80px;
+    height: 80px;
+    background: linear-gradient(135deg, #2E8B57, #FF6B35);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+    font-size: 2rem;
+    color: white;
+}
+
+/* === CONTATO PAGE - FLOATING SHAPES === */
+.floating-shapes {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+}
+
+.shape {
+    position: absolute;
+    opacity: 0.2;
+    animation: contato-float 6s ease-in-out infinite;
+    font-size: 2rem;
+}
+
+.shape:nth-child(1) { top: 20%; left: 10%; animation-delay: 0s; }
+.shape:nth-child(2) { top: 60%; right: 15%; animation-delay: 2s; }
+.shape:nth-child(3) { bottom: 30%; left: 20%; animation-delay: 4s; }
+
+/* === CONTATO PAGE - MESSAGES (enhanced) === */
+.contato-page .success-message {
+    background: linear-gradient(135deg, #d4edda, #c3e6cb);
+    border: 1px solid #c3e6cb;
+    color: #155724;
+    padding: 20px;
+    border-radius: 12px;
+    font-weight: 600;
+    display: none;
+}
+
+.contato-page .error-message {
+    background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+    border: 1px solid #f5c6cb;
+    color: #721c24;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    margin-top: 5px;
+    display: none;
+}
+
+/* === DARK MODE TOGGLE BUTTON === */
+.dark-mode-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000;
+    background: #2E8B57;
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    transition: all 0.3s ease;
+}
+
+.dark-mode-toggle:hover {
+    transform: scale(1.1);
+    background: #1E5A3A;
+}
+
+/* === DARK MODE === */
+body.dark-mode {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+body.dark-mode header {
+    background: #1a1a1a;
+}
+
+body.dark-mode .form-section {
+    background-color: #2d2d2d;
+}
+
+body.dark-mode .form-container {
+    background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+    color: #ffffff;
+    border-color: #2E8B57;
+}
+
+body.dark-mode .form-control {
+    background: #3d3d3d;
+    border-color: #555;
+    color: #ffffff;
+}
+
+body.dark-mode .form-control:focus {
+    background: #4d4d4d;
+    border-color: #2E8B57;
+    color: #ffffff;
+}
+
+body.dark-mode .svg-container {
+    background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+    color: #ffffff;
+}
+
+body.dark-mode .carousel-section {
+    background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+}
+
+body.dark-mode .text-muted {
+    color: #cccccc !important;
+}
+
+body.dark-mode .feature-card {
+    background: #2d2d2d;
+    color: #ffffff;
+    border-color: #2E8B57;
+}
+
+body.dark-mode .feature-card .text-muted {
+    color: #aaaaaa !important;
+}
+
+body.dark-mode .destinos,
+body.dark-mode .sobre,
+body.dark-mode .float-demo,
+body.dark-mode .tabela-section,
+body.dark-mode .galeria {
+    background: #2d2d2d;
+    color: #ffffff;
+}
+
+body.dark-mode .destino-card,
+body.dark-mode .foto-item,
+body.dark-mode .float-item {
+    background: #3d3d3d;
+    color: #ffffff;
+}
+
+body.dark-mode .card-content h3,
+body.dark-mode .foto-info h4 {
+    color: #4CAF50;
+}
+
+body.dark-mode .tabela th {
+    background: #1E5A3A;
+}
+
+body.dark-mode .tabela tr:nth-child(even) {
+    background: #3d3d3d;
+}
+
+body.dark-mode .tabela tr:hover {
+    background: #4d4d4d;
+}
+
+body.dark-mode .tabela td {
+    color: #ffffff;
+    border-color: #555;
+}
+
 /* === CSS DROPDOWNS === */
 .dropdown {
     position: relative;
