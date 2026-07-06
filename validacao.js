@@ -61,6 +61,16 @@ document.addEventListener('DOMContentLoaded', function() {
 
     if (!form) return;
 
+    // Alterna a exibição de um elemento sem quebrar caso ele não exista no DOM
+    function toggleDisplay(id, visible) {
+        const el = document.getElementById(id);
+        if (!el) {
+            console.warn(`Elemento "#${id}" não encontrado; ignorando atualização de exibição.`);
+            return;
+        }
+        el.style.display = visible ? 'block' : 'none';
+    }
+
     // Formatação automática do CPF
     if (cpfInput) {
         cpfInput.addEventListener('input', function(e) {
@@ -100,25 +110,25 @@ document.addEventListener('DOMContentLoaded', function() {
 
         // Valida CPF
         if (cpfInput && !validarCPF(cpfInput.value)) {
-            document.getElementById('cpf-error').style.display = 'block';
+            toggleDisplay('cpf-error', true);
             isValid = false;
         } else {
-            document.getElementById('cpf-error').style.display = 'none';
+            toggleDisplay('cpf-error', false);
         }
         
         // Valida Telefone
         if (telefoneInput && !validarTelefone(telefoneInput.value)) {
-            document.getElementById('telefone-error').style.display = 'block';
+            toggleDisplay('telefone-error', true);
             isValid = false;
         } else {
-            document.getElementById('telefone-error').style.display = 'none';
+            toggleDisplay('telefone-error', false);
         }
         
         if (isValid) {
-            document.getElementById('form-success').style.display = 'block';
+            toggleDisplay('form-success', true);
             setTimeout(() => {
                 form.reset();
-                document.getElementById('form-success').style.display = 'none';
+                toggleDisplay('form-success', false);
             }, 3000);
         }
         

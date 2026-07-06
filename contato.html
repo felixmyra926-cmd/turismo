@@ -623,48 +623,87 @@
     <!-- BOOTSTRAP JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
     <script>
+        // localStorage pode lançar exceção (modo privado, cookies desativados).
+        // Encapsulamos o acesso para que uma falha não interrompa o restante do script.
+        const storage = {
+            get(key) {
+                try {
+                    return localStorage.getItem(key);
+                } catch (err) {
+                    console.warn('Não foi possível ler do localStorage:', err);
+                    return null;
+                }
+            },
+            set(key, value) {
+                try {
+                    localStorage.setItem(key, value);
+                } catch (err) {
+                    console.warn('Não foi possível gravar no localStorage:', err);
+                }
+            }
+        };
+
         // MODO ESCURO
         const darkModeToggle = document.getElementById('darkModeToggle');
         const body = document.body;
 
-        // Verificar se já está no modo escuro
-        if (localStorage.getItem('dark-mode') === 'enabled') {
-            body.classList.add('dark-mode');
-            darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        if (darkModeToggle) {
+            // Verificar se já está no modo escuro
+            if (storage.get('dark-mode') === 'enabled') {
+                body.classList.add('dark-mode');
+                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+            }
+
+            darkModeToggle.addEventListener('click', function() {
+                body.classList.toggle('dark-mode');
+
+                if (body.classList.contains('dark-mode')) {
+                    storage.set('dark-mode', 'enabled');
+                    darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+                    darkModeToggle.title = 'Modo Claro';
+                } else {
+                    storage.set('dark-mode', 'disabled');
+                    darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+                    darkModeToggle.title = 'Modo Escuro';
+                }
+            });
+        } else {
+            console.warn('Botão de modo escuro (#darkModeToggle) não encontrado.');
         }
 
-        darkModeToggle.addEventListener('click', function() {
-            body.classList.toggle('dark-mode');
-            
-            if (body.classList.contains('dark-mode')) {
-                localStorage.setItem('dark-mode', 'enabled');
-                darkModeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-                darkModeToggle.title = 'Modo Claro';
-            } else {
-                localStorage.setItem('dark-mode', 'disabled');
-                darkModeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-                darkModeToggle.title = 'Modo Escuro';
-            }
-        });
-
         // Validação simples do formulário
-        document.getElementById('form-contato').addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Validação básica
-            const nome = document.getElementById('nome').value;
-            const email = document.getElementById('email').value;
-            
-            if(nome && email) {
-                document.getElementById('form-success').style.display = 'block';
-                this.reset();
-                
-                // Esconde a mensagem após 5 segundos
-                setTimeout(() => {
-                    document.getElementById('form-success').style.display = 'none';
-                }, 5000);
-            }
-        });
+        const formContato = document.getElementById('form-contato');
+
+        if (formContato) {
+            formContato.addEventListener('submit', function(e) {
+                e.preventDefault();
+
+                // Validação básica
+                const nomeInput = document.getElementById('nome');
+                const emailInput = document.getElementById('email');
+                const successMsg = document.getElementById('form-success');
+
+                const nome = nomeInput ? nomeInput.value.trim() : '';
+                const email = emailInput ? emailInput.value.trim() : '';
+
+                if (nome && email) {
+                    if (successMsg) {
+                        successMsg.style.display = 'block';
+                        // Esconde a mensagem após 5 segundos
+                        setTimeout(() => {
+                            successMsg.style.display = 'none';
+                        }, 5000);
+                    }
+                    this.reset();
+                } else {
+                    // Falha de validação não deve ser silenciosa: reporta ao usuário.
+                    console.warn('Envio bloqueado: nome e e-mail são obrigatórios.');
+                    (nome ? emailInput : nomeInput)?.focus();
+                }
+            });
+        } else {
+            console.warn('Formulário de contato (#form-contato) não encontrado.');
+        }
     </script>
 </body>
 </html>
