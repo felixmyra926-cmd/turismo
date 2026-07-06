@@ -54,6 +54,10 @@ function validarTelefone(telefone) {
     return false;
 }
 
+if (typeof module !== 'undefined' && module.exports) {
+    module.exports = { validarCPF, validarTelefone };
+}
+
 document.addEventListener('DOMContentLoaded', function() {
     const form = document.getElementById('form-contato');
     const cpfInput = document.getElementById('cpf');
