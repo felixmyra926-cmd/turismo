@@ -1,0 +1,26 @@
+{
+  "name": "turismo",
+  "version": "1.0.0",
+  "description": "Site Turismo Brasil - projeto acadêmico (HTML/CSS/JS)",
+  "private": true,
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0",
+    "jest-environment-jsdom": "^29.7.0"
+  },
+  "jest": {
+    "testEnvironment": "jsdom",
+    "collectCoverageFrom": [
+      "script.js",
+      "validacao.js"
+    ],
+    "coverageReporters": [
+      "text",
+      "html",
+      "lcov"
+    ]
+  }
+}
